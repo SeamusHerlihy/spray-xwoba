@@ -17,6 +17,10 @@ The models trained on 122,136 contacts from 2024 and were evaluated on 121,051 c
 
 Adding the spray proxy reduced log loss by about **20%**. The paired game-bootstrap 95% interval for spray minus baseline log loss was **−0.115 to −0.109**. The largest absolute log-loss improvement came on balls launched from 15° to under 30°. The Savant benchmark uses its exported expected contact value and the same contacts with a published estimate.
 
+## Does spray help forecast next-season wOBA?
+
+In the [season-ahead study](forecast-study.md), hitters' spray tendencies repeated from 2024 to 2025, but adding them to Savant xwOBA increased 2026 forecast RMSE from .02804 to .02880. Adding the prior-season spray xwOBA adjustment yielded an RMSE of .02817, with an interval for the change that spanned zero.
+
 ## Reproduce the experiment
 
 Use Python 3.11–3.14 on a platform with wheels for the dependencies. The default experiment uses the 2024 regular season for training and the 2025 regular season for evaluation.
