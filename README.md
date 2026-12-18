@@ -19,6 +19,8 @@ Adding the spray proxy reduced log loss by about **20%**. The paired game-bootst
 
 ## Does spray help forecast next-season wOBA?
 
+Across seven target seasons, the [rolling backtest](rolling-backtest.md) found that adding direction shares increased pooled Savant-based forecast RMSE by 0.123 wOBA points. Adding the spray xwOBA adjustment changed it by +0.020 points. Both pooled intervals spanned zero.
+
 In the [season-ahead study](forecast-study.md), hitters' spray tendencies repeated from 2024 to 2025, but adding them to Savant xwOBA increased 2026 forecast RMSE from .02804 to .02880. Adding the prior-season spray xwOBA adjustment yielded an RMSE of .02817, with an interval for the change that spanned zero.
 
 ## Reproduce the experiment

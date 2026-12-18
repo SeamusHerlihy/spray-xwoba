@@ -32,6 +32,10 @@ def prepare(directory):
         (pd.read_csv(path, usecols=list(FIELDS)) for path in files),
         ignore_index=True,
     )
+    return prepare_frame(frame)
+
+
+def prepare_frame(frame):
     frame = frame.loc[frame["events"].notna() & frame["game_type"].eq("R")].copy()
     frame = frame.drop_duplicates(["game_pk", "at_bat_number", "events"])
     frame["contact"] = frame["type"].eq("X")

@@ -67,11 +67,15 @@ def profiles(season):
 def source_features(frame, year):
     source = frame.loc[frame["season"].eq(year)]
     training = frame.loc[frame["season"].eq(year - 1) & frame["contact"]]
+    return fit_source(source, training, WEIGHTS[year])
+
+
+def fit_source(source, training, weights):
     complete = training.loc[training["complete"]]
     with threadpool_limits(limits=4):
         board = leaderboard(
             source, fit(complete, BASE), fit(complete, SPRAY),
-            np.array([0, *WEIGHTS[year]]), training["outcome"].value_counts(
+            np.array([0, *weights]), training["outcome"].value_counts(
                 normalize=True
             ).reindex(range(5), fill_value=0).to_numpy(), 1,
         )
